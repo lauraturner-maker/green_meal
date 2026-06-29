@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --sc-green: #1A5632;
+            --sc-orange: #E8751A;
+            --sc-dark: #1C1C1C;
+            --light-grey: #f8f9fa;
+            --border-color: #e0e0e0;
+            --text-main: #1C1C1C;
+            --text-muted: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: transparent; 
+        }
+
+        .meal-widget {
+            max-width: 450px;
+            margin: auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .widget-header {
+            background: #fff;
+            color: var(--sc-dark);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 6px solid var(--sc-green);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .widget-header h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--sc-green);
+            letter-spacing: -0.5px;
+        }
+
+        /* Day Selector Tabs */
+        .day-selector {
+            display: flex;
+            background: var(--light-grey);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .day-tab {
+            flex: 1;
+            padding: 12px 5px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .day-tab:hover {
+            color: var(--sc-orange);
+        }
+
+        .day-tab.active {
+            color: var(--sc-orange);
+            border-bottom: 3px solid var(--sc-orange);
+            background: #fff;
+        }
+
+        /* Menu Content */
+        .menu-content {
+            padding: 20px;
+            min-height: 220px;
+        }
+
+        .meal-category {
+            margin-bottom: 18px;
+        }
+
+        .category-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--sc-green);
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        .meal-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .meal-description {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 4px 0 0 0;
+            line-height: 1.4;
+        }
+
+        .price-tag {
+            float: right;
+            font-weight: 600;
+            color: var(--sc-green);
+            background: rgba(26, 86, 50, 0.08);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .hidden { display: none; }
+
+        .allergen-info {
+            margin-top: 25px;
+            font-size: 11px;
+            font-style: italic;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="meal-widget">
+    <div class="widget-header">
+        <h2>Cafeteria Menu</h2>
+        <span style="font-size: 12px; font-weight: 600; color: #999;">WEEK 09</span>
+    </div>
+
+    <div class="day-selector">
+        <div class="day-tab active" onclick="showDay('mon', this)">MON</div>
+        <div class="day-tab" onclick="showDay('tue', this)">TUE</div>
+        <div class="day-tab" onclick="showDay('wed', this)">WED</div>
+        <div class="day-tab" onclick="showDay('thu', this)">THU</div>
+        <div class="day-tab" onclick="showDay('fri', this)">FRI</div>
+    </div>
+
+    <div class="menu-content">
+        <div id="mon" class="day-menu">
+            <div class="meal-category">
+                <span class="category-label">Main Course <span class="price-tag">$7.50</span></span>
+                <p class="meal-name">Grilled Chicken Breast</p>
+                <p class="meal-description">Served with roasted root vegetables and quinoa.</p>
+            </div>
+            <div class="meal-category">
+                <span class="category-label">Vegetarian <span class="price-tag">$6.50</span></span>
+                <p class="meal-name">Spinach & Ricotta Ravioli</p>
+                <p class="meal-description">In a light sage butter sauce.</p>
+            </div>
+        </div>
+
+        <div id="tue" class="day-menu hidden">
+            <div class="meal-category">
+                <span class="category-label">Main Course <span class="price-tag">$8.00</span></span>
+                <p class="meal-name">Beef Stir-Fry</p>
+                <p class="meal-description">With ginger, garlic, and jasmine rice.</p>
+            </div>
+            <div class="meal-category">
+                <span class="category-label">Global Station <span class="price-tag">$7.00</span></span>
+                <p class="meal-name">Street Tacos (3)</p>
+                <p class="meal-description">Choice of carnitas or blackened tilapia.</p>
+            </div>
+        </div>
+
+        <div id="wed" class="day-menu hidden">
+            <div class="meal-category">
+                <span class="category-label">Chef's Special <span class="price-tag">$9.00</span></span>
+                <p class="meal-name">Baked Atlantic Salmon</p>
+                <p class="meal-description">Lemon dill butter and steamed asparagus.</p>
+            </div>
+        </div>
+        
+        <div id="thu" class="day-menu hidden">
+            <div class="meal-category">
+                <span class="category-label">Main Course <span class="price-tag">$7.50</span></span>
+                <p class="meal-name">Classic Lasagna</p>
+                <p class="meal-description">Traditional beef bolognese with garlic bread.</p>
+            </div>
+        </div>
+
+        <div id="fri" class="day-menu hidden">
+            <div class="meal-category">
+                <span class="category-label">Fish Friday <span class="price-tag">$8.50</span></span>
+                <p class="meal-name">Beer Battered Cod</p>
+                <p class="meal-description">Served with steak fries and tartar sauce.</p>
+            </div>
+        </div>
+
+        <div class="allergen-info">
+            * All meals prepared in a facility that handles nuts, dairy, and gluten.
+        </div>
+    </div>
+</div>
+
+<script>
+    function showDay(dayId, element) {
+        const menus = document.querySelectorAll('.day-menu');
+        menus.forEach(menu => menu.classList.add('hidden'));
+
+        const tabs = document.querySelectorAll('.day-tab');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        document.getElementById(dayId).classList.remove('hidden');
+        element.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
